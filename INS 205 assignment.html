@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandi Favour Peter - INS205 Assessment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #2b2b2b;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0b3d59;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 2.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ffce45;
+            display: inline-block;
+        }
+
+        .heading-wrap {
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        section h2 {
+            color: #0b3d59;
+            border-left: 5px solid #ffce45;
+            padding-left: 10px;
+            margin-top: 0;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: #0b3d59;
+            display: inline-block;
+            min-width: 160px;
+        }
+
+        .contact-section {
+            text-align: center;
+        }
+
+        #send-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 28px;
+            color: #ffffff;
+            background-color: #0b3d59;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        #send-btn:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="heading-wrap">
+            <h1>Nandi Favour Peter</h1>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="about-me">
+            <h2>About Me</h2>
+            <ul class="info-list">
+                <li><strong>Full Name:</strong> Nandi Favour Peter</li>
+                <li><strong>Department:</strong> Computer Science</li>
+                <li><strong>Matriculation Number:</strong> UJ/2024/NS/0777</li>
+                <li><strong>Level:</strong> 200 Level</li>
+            </ul>
+            <p>
+                I am a student in the Department of Computer Science at the
+                University of Jos. I enjoy learning about web technologies and
+                I'm always curious about how the web works behind the scenes,
+                from how a browser renders a page to how data moves between
+                a client and a server.
+            </p>
+        </section>
+
+        <section id="about-page">
+            <h2>About This Page</h2>
+            <p>
+                This page was built as a submission for the
+                <strong>INS205</strong> course assessment titled
+                <em>"A Simple Static Web Application."</em> The task required
+                building a static web page using only HTML and CSS, with all
+                styling contained inside a single <code>&lt;style&gt;</code>
+                tag in the document's <code>&lt;head&gt;</code> section.
+            </p>
+            <p>
+                The page demonstrates a valid HTML5 structure, semantic
+                <code>&lt;section&gt;</code> elements, basic responsive
+                layout using CSS, and a working <code>mailto:</code> link
+                styled as a button for easy contact.
+            </p>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Contact</h2>
+            <p>You can reach me directly via my university email address.</p>
+            <a id="send-btn" href="mailto:2024ns0777@unijos.edu.ng">Send Email</a>
+        </section>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Nandi Favour Peter &mdash; INS205 Assessment
+    </footer>
+
+    <script>
+    const matric = "UJ/2024/NS/0777";
+
+    function hashString(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+        }
+        return hash;
+    }
+
+    const normalised = matric.trim().toUpperCase();
+
+    const hue = hashString(normalised) % 360;
+
+    const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+    document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+</body>
+</html>
